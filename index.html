@@ -22,7 +22,7 @@ layout: default
   {% for post in site.posts %}
   <article data-category="{{ post.categories | first | escape }}">
     <a class="entry" href="{{ post.url | relative_url }}">
-      <img width="224" height="130" src="{{ '/assets/' | append: post.cover | append: '.webp' | relative_url }}" alt="">
+      {% include cover.html item=post thumbnail=true %}
       <div>
         <h3>{{ post.title | escape }}</h3>
         <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 90 | escape }}</p>

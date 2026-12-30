@@ -1,0 +1,96 @@
+media:
+  - name: images
+    label: 图片库
+    input: assets/uploads
+    output: /assets/uploads
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: safe
+content:
+  - name: posts
+    label: 文章管理
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{year}{month}{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    create:
+      label: 写新文章
+    operations:
+      rename: false
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      search: [title, category, summary]
+      sort: [date, title, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        label: 标题
+        required: true
+      - name: summary
+        type: text
+        label: 首页摘要
+        description: 留空时自动截取正文开头。
+      - name: category
+        type: string
+        label: 分类
+        default: 随笔
+        required: true
+        description: 填一个分类，例如生活、阅读，也可以写新的分类名。
+      - name: body
+        label: 正文
+        type: rich-text
+        required: true
+        description: 输入 / 可以插入图片、列表或小标题。
+        options:
+          media: images
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+      - name: image
+        type: image
+        label: 自定义封面
+        description: 可选。上传横向图片后，优先使用这张图。
+        options:
+          media: images
+      - name: cover
+        type: select
+        label: 备用插画
+        default: desk
+        options:
+          values:
+            - { value: desk, label: 窗边书桌 }
+            - { value: path, label: 山间小路 }
+            - { value: books, label: 午后书本 }
+      - name: date
+        type: date
+        label: 文章时间
+        description: 使用北京时间。将来的日期需要到时重新保存才能发布。
+        options:
+          time: true
+          timezone: Asia/Shanghai
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: published
+        label: 发布到博客
+        type: boolean
+        default: true
+        description: 开启后保存即可发布。关闭后保存会从博客隐藏，但文件仍在公开仓库。私人草稿请勿提交，图片上传后即公开。
+  - name: about
+    label: 关于我
+    type: file
+    path: about.md
+    site:
+      path: /about/
+    fields:
+      - name: body
+        label: 自我介绍
+        type: rich-text
+        options:
+          media: images
+settings:
+  content:
+    merge: true
+  site:
+    url: https://yuehb.com

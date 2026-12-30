@@ -4,7 +4,18 @@
 
 通过 GitHub Pages 和 Jekyll 发布。日常写作只用浏览器即可。
 
-## 写第一篇文章
+## 在网页上写文章
+
+[进入写作空间](https://yuehb.com/login/) · [写新文章](https://app.pagescms.org/github/rcornelia834-hub/yuehb.com/main/collection/posts/new) · [管理文章](https://app.pagescms.org/github/rcornelia834-hub/yuehb.com/main/collection/posts)
+
+1. 在 Pages CMS 选择 **Sign in with GitHub**。首次安装时选 **Only select repositories**，仅授权此仓库。选择 `main` 分支，配置已存放在 `.pages.yml`，不需要自动生成。
+2. 点「文章管理 → 写新文章」。输入标题、分类、正文。正文输入 `/` 可以插入图片或小标题。首页摘要可以留空，封面可以直接上传，文件名自动生成。
+3. 检查文章时间和「发布到博客」开关。开启后点 **Create entry** 或 **Save**，GitHub Pages 会自动更新。关闭开关再保存可从博客隐藏文章。
+4. 修改个人简介请点「关于我」。如需撤销 Pages CMS 权限，在 GitHub 的 **Settings → Applications → Installed GitHub Apps** 中找到 Pages CMS 管理授权。
+
+**草稿和隐私**　未提交的草稿暂存在当前浏览器的 **Overview → Drafts**，不跨设备同步。上传图片或保存文章都会写入公开仓库，即使关掉「发布到博客」也不能保密。请勿提交私人内容。免费版可以在可视化编辑器查看排版，网站实时预览属于付费功能。
+
+## 也可以在 GitHub 网页上写文章
 
 1. 打开 [文章文件夹](_posts/)，点右上方的 **Add file → Create new file**（新建文件）。
 2. 文件名填当天日期、短横线和英文名，例如 `2026-12-30-my-day.md`。月份和日期都写两位，别和已有文章重名。英文名也是网址的一部分，发布后尽量保留。
@@ -34,7 +45,7 @@ cover: path
 ## 修改已有内容
 
 - 修改文章时打开 [文章文件夹](_posts/)，选择文件，点铅笔图标。这里的三篇文章是示例，可以直接替换。
-- 修改自我介绍时打开 [about.md](about.md)，只改正文，保留带有尖括号的排版标记和链接。
+- 修改自我介绍时打开 [about.md](about.md)，保留顶部两行 `---` 及其之间的设置，只改下面的正文。
 - 修改名字和首页简介时打开 [_config.yml](_config.yml)，改开头的 `title` 和 `description` 两行。
 - 如果保存后发现写错了，打开文件，点 **History** 找到上个版本，复制旧内容重新保存。
 

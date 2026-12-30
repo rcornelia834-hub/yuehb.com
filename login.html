@@ -1,0 +1,32 @@
+---
+layout: default
+permalink: /login/
+title: 写作空间
+noindex: true
+---
+{% assign editor = "https://app.pagescms.org/github/rcornelia834-hub/yuehb.com/main" %}
+<section class="studio">
+  <div class="studio-intro">
+    <div>
+      <h1>写作空间</h1>
+      <p>用 GitHub 账号登录 Pages CMS，<br>写一篇新文章，或接着上次的草稿。</p>
+      <a class="sign-in" href="{{ editor }}/collection/posts/new">登录并写文章 {% include icon.html name="arrow" %}</a>
+      <div class="studio-links">
+        <a href="{{ editor }}/collection/posts">文章管理</a>
+        <a href="{{ editor }}/media/images">图片库</a>
+        <a href="{{ editor }}/file/about">编辑关于我</a>
+      </div>
+    </div>
+    <img src="{{ '/assets/desk.webp' | relative_url }}" alt="">
+  </div>
+  <details>
+    <summary>第一次登录</summary>
+    <p>选择 <strong>Sign in with GitHub</strong>，在 github.com 完成授权。安装 Pages CMS 时，选择 <strong>Only select repositories</strong>，只选 yuehb.com。授权后打开项目的 main 分支，选择「文章管理」。</p>
+  </details>
+  <details>
+    <summary>如何保存草稿和发布</summary>
+    <p>在正文里输入 / 可以插入图片、列表和小标题。未提交的文字会暂存在当前浏览器，可从 Pages CMS 的 <strong>Overview → Drafts</strong> 找回。清理浏览器数据可能会清除草稿。</p>
+    <p>打开「发布到博客」并点 <strong>Create entry</strong> 或 <strong>Save</strong>。等几分钟，刷新博客即可看到更新。关闭开关后再保存，可以从博客撤下文章。</p>
+  </details>
+  <p class="studio-note">仓库是公开的。保存到 GitHub 的文字和上传的图片都能被别人看到，包括未在博客展示的内容。</p>
+</section>
