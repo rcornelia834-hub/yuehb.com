@@ -1,0 +1,4 @@
+<div class="meta">
+  <time datetime="{{ include.item.date | date_to_xmlschema }}">{% include icon.html name="calendar" %}{{ include.item.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+  <span>{% include icon.html name="tag" %}{{ include.item.categories | first | escape }}</span>
+</div>

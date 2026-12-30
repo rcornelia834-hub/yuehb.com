@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }} 的博客</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} 的博客" href="{{ '/feed.xml' | relative_url }}">
+  <script>
+    try { if(localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
+    document.documentElement.classList.add('js')
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <header class="frame top">
+    <a class="logo" href="{{ '/' | relative_url }}"><img width="44" height="36" src="{{ '/assets/mark.svg' | relative_url }}" alt="">{{ site.title | escape }}</a>
+    <nav aria-label="主导航">
+      <a {% if page.url == '/' %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">首页</a>
+      <a {% if page.url == '/archive/' %}aria-current="page"{% endif %} href="{{ '/archive/' | relative_url }}">归档</a>
+      <a {% if page.url == '/about/' %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">关于</a>
+    </nav>
+    <div class="tools dynamic">
+      <button id="find" aria-label="搜索文章" title="搜索文章（/）" aria-haspopup="dialog">{% include icon.html name="search" %}</button>
+      <button id="mode" aria-label="夜间模式" title="切换明暗模式">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
+    </div>
+  </header>
+  <main class="frame">{{ content }}</main>
+  <footer class="frame"><span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span><a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %} RSS 订阅</a></footer>
+  <dialog id="search" aria-label="搜索文章">
+    <form method="dialog">
+      {% include icon.html name="search" %}
+      <input type="search" aria-label="搜索文章" placeholder="搜索标题、分类或正文…" autocomplete="off" autofocus>
+      <button aria-label="关闭搜索">{% include icon.html name="close" %}</button>
+    </form>
+    <div class="matches">
+      {% for item in site.posts %}
+        <a href="{{ item.url | relative_url }}">{{ item.title | escape }}<small>{{ item.date | date: '%Y.%m.%d' }}</small><span hidden>{{ item.categories | join: ' ' | escape }} {{ item.summary | escape }} {{ item.content | strip_html | escape }}</span></a>
+      {% endfor %}
+      <p role="status" hidden>没有找到相关文章，试试别的关键词吧。</p>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<section class="intro">
+  <img class="landscape" src="{{ '/assets/lake.webp' | relative_url }}" alt="" width="2172" height="724" fetchpriority="high">
+  <div>
+    <h1>你好，我是 <span>{{ site.title | escape }}<svg viewBox="0 0 160 13" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 10Q72 -6 158 6Q164 9 154 9Q65 4 5 13Z"/></svg></span></h1>
+    <p>{{ site.description | escape }}</p>
+  </div>
+</section>
+<section class="posts">
+  <div class="section-title">
+    <h2>最新文章</h2>
+    <div class="filters dynamic" role="group" aria-label="按分类筛选">
+      <button aria-pressed="true" data-topic="">全部</button>
+      {% assign categories = site.posts | map: 'categories' | uniq %}
+      {% for category in categories %}
+      <button aria-pressed="false" data-topic="{{ category | escape }}">{{ category | escape }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for post in site.posts %}
+  <article data-category="{{ post.categories | first | escape }}">
+    <a class="entry" href="{{ post.url | relative_url }}">
+      <img width="224" height="130" src="{{ '/assets/' | append: post.cover | append: '.webp' | relative_url }}" alt="">
+      <div>
+        <h3>{{ post.title | escape }}</h3>
+        <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 90 | escape }}</p>
+        {% include meta.html item=post %}
+      </div>
+      {% include icon.html name="arrow" %}
+    </a>
+  </article>
+  {% endfor %}
+</section>
